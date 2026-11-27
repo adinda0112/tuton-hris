@@ -1,0 +1,2 @@
+# Deployment planning
+No deployment performed. Inventory traffic, retention and concurrency before sizing. Use supported PHP/Laravel/MySQL on a private server with Apache or Nginx rooted at public, a verified domain certificate, secure cookies and debugging off. Isolate MySQL and private files. Store secrets outside source. Record queue/scheduler needs based on accepted features and keep Python demo offline. Add uptime, error and backup monitoring without personal payloads. Run UAT and restore testing before any rollout.

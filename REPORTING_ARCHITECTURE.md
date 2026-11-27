@@ -1,0 +1,4 @@
+# Reporting
+/office/reports is restricted to office and owner. Payroll and audit links use their own Gates. Attendance starts from work schedules and reuses AttendanceOverview. Late, early departure and incomplete can overlap with present and must not be added to it. The attendance rate divides present by present + absent + approved leave, permission and sickness. Pending or future shifts and holidays are excluded. Zero denominator is unavailable. Current department/position are used for filters.
+
+Exports require POST, CSRF and authorization and are audited. CSV escapes formula prefixes, XLSX stores text as literal OOXML cells and numeric counters as integers, PDF uses Dompdf without remote content. Exports are bounded to 1,000 rows over 93 days and carry the active filters. Dates in spreadsheet are ISO text. The report center links to existing employee, leave, overtime, audit and payroll pages.

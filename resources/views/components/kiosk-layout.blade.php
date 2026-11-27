@@ -1,0 +1,4 @@
+@props(['title'])
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}"><title>{{ $title }} | TUTON HRIS</title>@vite(['resources/css/app.css','resources/js/app.js'])</head>
+<body class="min-h-screen bg-slate-100"><header class="bg-slate-900 px-5 py-4 text-white"><div class="mx-auto flex max-w-6xl items-center justify-between gap-4"><x-wordmark name="TUTON HRIS" company="CV TUTON"/><span class="rounded-md bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">SIMULASI</span></div></header>
+<main class="mx-auto max-w-6xl p-4 sm:p-6"><h1 class="page-title mb-3">{{ $title }}</h1><x-page-feedback/>{{ $slot }}</main></body></html>

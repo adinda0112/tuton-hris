@@ -1,0 +1,8 @@
+# Arsitektur penggajian MVP
+Batch 10 menambah salary_components, salary_rates, payroll_periods, payroll_entries, payroll_adjustments, dan payroll_contributors. Payroll memakai integer Rupiah bulat. Bruto adalah jumlah pendapatan dan bersih adalah bruto dikurangi potongan. Tidak ada pembulatan persentase karena metode tersebut belum tersedia. Potongan yang melebihi bruto memblokir finalisasi.
+
+Konfigurasi efektif terbaru pada awal periode dipilih per komponen. Perubahan dalam bulan tidak diprorata. Komponen yang sudah dipakai tidak dapat diubah metodenya. Periode menyimpan cakupan eksplisit dan menolak tabrakan per karyawan. Penyesuaian manual memiliki nominal, alasan dan pelaku, serta mengembalikan status ke draft. Audit menyimpan identitas tindakan tanpa nominal.
+
+PayrollAttendanceSummary menyediakan status shift, menit terlambat, lembur disetujui, koreksi, konflik dan digest sumber. Kehadiran tidak diubah. Penghitungan menyimpan snapshot identitas, komponen, sumber dan peringatan. Finalisasi memeriksa ulang snapshot, memperbarui status di bawah lock, dan membutuhkan office kedua yang tidak berkontribusi pada periode maupun konfigurasi nominal yang dipakai. Finalisasi dan catatan pembayaran hanya tersedia untuk SQLite demo berlabel SIMULASI. Tidak ada transfer. Pembetulan final memerlukan proses penyesuaian periode berikutnya dengan referensi alasan. Tidak ada edit final langsung.
+
+PDF A4 dirender dengan Dompdf, dengan PHP, JavaScript dan remote assets dimatikan. CSV memberi apostrof pada awalan formula. File dihasilkan per permintaan melalui route POST ber-CSRF dengan audit dan no-store.
